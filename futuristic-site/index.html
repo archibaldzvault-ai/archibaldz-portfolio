@@ -1,186 +1,544 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="teal-ice" data-type="editorial">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archibald.ai | AI Automation & Full-Stack Systems</title>
+  <title>Archibald Calaway Ezeomah | AI Automation Engineer</title>
+  <meta name="description" content="Portfolio of Archibald Calaway Ezeomah — AI Automation Engineer designing production n8n orchestration, custom MCP servers, RAG pipelines, and autonomous agent workflows." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="ambient-grid"></div>
-  <div class="glow-orb orb-cyan"></div>
-  <div class="glow-orb orb-violet"></div>
-
+  <!-- TOP EMBOSSED NAVIGATION BAR -->
   <header class="topbar">
-    <div class="container nav-wrap">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        <span>Archibald<span class="accent">.ai</span></span>
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-pill" aria-label="Home">
+        <span class="brand-monogram">AE</span>
+        <span class="brand-text">
+          <strong data-edit="brandName">Archibald.ai</strong>
+          <small data-edit="brandSub">AI Automation Engineer</small>
+        </span>
       </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#systems">Systems</a>
-        <a href="#architecture">Live Node</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact" class="btn-pill">Connect</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#systems" class="nav-chip">Systems</a>
+        <a href="#lab" class="nav-chip">Automation Lab</a>
+        <a href="#media" class="nav-chip">Media & Demos</a>
+        <a href="#stack" class="nav-chip">Stack</a>
+        <a href="#connect" class="nav-chip">Connect</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+      <div class="topbar-actions">
+        <button type="button" class="emboss-btn btn-secondary" id="openSearchBtn" title="Quick Search & Filter">
+          <span class="icon">⌕</span>
+          <span class="btn-label">Search</span>
+        </button>
+        <button type="button" class="emboss-btn btn-secondary" id="openThemeBtn" title="Customize Colors & Elevation">
+          <span class="swatch-dot" id="activeSwatchDot"></span>
+          <span class="btn-label">Theme Studio</span>
+        </button>
+        <button type="button" class="emboss-btn btn-primary" id="toggleEditModeBtn" aria-pressed="false">
+          <span class="icon">✎</span>
+          <span class="btn-label" id="editModeLabel">Edit Site</span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- LIVE EDIT TOOLBAR (VISIBLE WHEN EDIT MODE IS ACTIVE) -->
+  <div class="edit-banner" id="editBanner" hidden>
+    <div class="container edit-banner-inner">
+      <div class="edit-banner-status">
+        <span class="pulse-dot"></span>
+        <strong>Live Edit Mode Active:</strong> Click any highlighted text, metric, media item, or social link to customize. Auto-saved in browser.
+      </div>
+      <div class="edit-banner-actions">
+        <button type="button" class="emboss-btn btn-sm" id="addCaseStudyBtn">+ Add System</button>
+        <button type="button" class="emboss-btn btn-sm" id="addMediaBtn">+ Add Photo/Video</button>
+        <button type="button" class="emboss-btn btn-sm" id="exportConfigBtn">Export JSON</button>
+        <label class="emboss-btn btn-sm file-btn">
+          Import JSON
+          <input type="file" id="importConfigInput" accept="application/json" hidden />
+        </label>
+        <button type="button" class="emboss-btn btn-sm btn-danger" id="resetConfigBtn">Reset Default</button>
+      </div>
+    </div>
+  </div>
+
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero container">
-      <div class="status-badge">
-        <span class="pulse"></span>
-        AUTONOMOUS WORKFLOWS • N8N • MCP • FULL-STACK
-      </div>
-      <h1>
-        I engineer <span class="gradient-text">futuristic AI systems</span> that eliminate manual bottlenecks.
-      </h1>
-      <p class="hero-sub">
-        Archibald Calaway Ezeomah builds resilient automation pipelines, agentic routers, and modern web interfaces connecting cloud &amp; local LLMs with structured data layers.
-      </p>
-      <div class="hero-actions">
-        <a href="#systems" class="btn-primary">Explore Systems</a>
-        <a href="#architecture" class="btn-ghost">Inspect Pipeline</a>
-      </div>
-
-      <div class="metrics-strip">
-        <div class="metric-card">
-          <span class="metric-val">24/7</span>
-          <span class="metric-label">Webhook &amp; Agent Uptime</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-val">Hybrid AI</span>
-          <span class="metric-label">Cloud APIs + Local Ollama</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-val">Edge Ready</span>
-          <span class="metric-label">Cloudflare &amp; Static Speed</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Systems -->
-    <section id="systems" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">// FEATURED DEPLOYMENTS</p>
-          <h2>Production Automation Systems</h2>
-        </div>
-        <div class="filter-bar" role="tablist">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="ai">AI &amp; Agents</button>
-          <button class="filter-btn" data-filter="web">Full-Stack</button>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <article class="glass-card reveal" data-category="ai">
-          <div class="card-top">
-            <span class="tag">LEAD OPERATIONS</span>
-            <span class="mono-tag">n8n + LLM Router</span>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content emboss-surface level-2">
+          <div class="hero-meta-row">
+            <span class="status-pill">
+              <span class="status-led"></span>
+              <span data-edit="availability">AVAILABLE FOR REMOTE AI ARCHITECTURE & B2B AUTOMATION</span>
+            </span>
+            <span class="location-tag" data-edit="location">Akure / Global • archibaldzvault.com</span>
           </div>
-          <h3>VertexFlow AI Lead Intake &amp; Priority Router</h3>
-          <p>
-            Captures structured prospect inquiries, scores urgency, budget, and operational fit via an AI agent, logs clean records, and dispatches tailored follow-ups automatically.
+
+          <p class="eyebrow" data-edit="heroEyebrow">ARCHITECTING AUTONOMOUS ENTERPRISE PIPELINES</p>
+          <h1 class="hero-title" data-edit="heroTitle">Archibald Calaway Ezeomah</h1>
+          <h2 class="hero-subtitle" data-edit="heroSubtitle">
+            AI Automation Engineer designing production n8n orchestration, custom MCP servers, vector RAG pipelines, and zero-touch operations.
+          </h2>
+          <p class="hero-bio" data-edit="heroBio">
+            I engineer deterministic, fault-tolerant AI automation systems that bridge LLMs, APIs, vector databases, and enterprise CRMs—turning complex multi-step human bottlenecks into auditable, self-healing workflows.
           </p>
-          <div class="card-foot">
-            <span>Structured JSON • Auto-Routing</span>
-            <button class="link-btn inspect-trigger" data-system="vertexflow">View Blueprint →</button>
-          </div>
-        </article>
 
-        <article class="glass-card reveal" data-category="ai">
-          <div class="card-top">
-            <span class="tag">MEDIA AUTOMATION</span>
-            <span class="mono-tag">Multi-Stage Pipeline</span>
+          <div class="hero-cta-row">
+            <a href="#lab" class="emboss-btn btn-primary btn-lg">
+              <span>Launch Live AI Sandbox</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#systems" class="emboss-btn btn-secondary btn-lg">
+              <span>Inspect Blueprints</span>
+            </a>
+            <a href="#connect" class="emboss-btn btn-ghost btn-lg">
+              <span>All Channels</span>
+            </a>
           </div>
-          <h3>Automated Storytelling &amp; Media Engine</h3>
-          <p>
-            Orchestrates script generation, character/style consistency prompts, deduplication, and narration workflows for high-output faceless storytelling channels.
-          </p>
-          <div class="card-foot">
-            <span>Prompt Chaining • Asset Flow</span>
-            <button class="link-btn inspect-trigger" data-system="storytelling">View Blueprint →</button>
-          </div>
-        </article>
 
-        <article class="glass-card reveal" data-category="web">
-          <div class="card-top">
-            <span class="tag">COMMERCE &amp; EDGE</span>
-            <span class="mono-tag">DNS + Storefront + Mail</span>
+          <!-- QUICK SOCIAL STRIP -->
+          <div class="hero-social-bar" id="heroSocialBar" aria-label="Primary Social Profiles"></div>
+        </div>
+
+        <!-- HERO PORTRAIT & MEDIA FRAME -->
+        <aside class="hero-visual emboss-surface level-2">
+          <div class="geometric-accent" aria-hidden="true"></div>
+          <div class="portrait-frame emboss-inset" id="heroMediaFrame">
+            <img id="heroPortraitImg" alt="Archibald Calaway Ezeomah — AI Automation Engineer" />
+            <div class="portrait-overlay">
+              <span class="badge-chip" data-edit="heroBadge">n8n • MCP • RAG • Python/TS</span>
+              <button type="button" class="emboss-btn btn-sm edit-only-btn" id="editHeroMediaBtn">Change Photo / Video</button>
+            </div>
           </div>
-          <h3>Digital Vault &amp; Automated Fulfilment</h3>
-          <p>
-            Connects custom domain routing, checkout webhooks, subscriber onboarding sequences, and automated delivery into a low-friction digital product funnel.
-          </p>
-          <div class="card-foot">
-            <span>Webhooks • Email Flows</span>
-            <button class="link-btn inspect-trigger" data-system="vault">View Blueprint →</button>
+
+          <div class="hero-telemetry emboss-surface level-1">
+            <div class="telemetry-header">
+              <span class="mono-label">SYSTEM TELEMETRY // LIVE</span>
+              <span class="pill-ok">99.94% UPTIME</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="t-key">ORCHESTRATOR</span>
+                <span class="t-val">n8n Cloud + Webhooks</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="t-key">MODEL ROUTING</span>
+                <span class="t-val">Claude / GPT / Ollama</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="t-key">MEMORY LAYER</span>
+                <span class="t-val">Supabase pgvector / Pinecone</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="t-key">PROTOCOLS</span>
+                <span class="t-val">Custom MCP & REST APIs</span>
+              </div>
+            </div>
           </div>
-        </article>
+        </aside>
       </div>
     </section>
 
-    <!-- Interactive Architecture Inspector -->
-    <section id="architecture" class="section container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">// LIVE SYSTEM TRACE</p>
-          <h2>Interactive Workflow Inspector</h2>
-        </div>
+    <!-- KEY METRICS STRIP -->
+    <section class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid" id="metricsGrid"></div>
       </div>
+    </section>
 
-      <div class="console-box glass-card">
-        <div class="console-header">
-          <div class="dots">
-            <span></span><span></span><span></span>
+    <!-- FEATURED CASE STUDIES & AUTOMATION SYSTEMS -->
+    <section id="systems" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 // PRODUCTION ARCHITECTURES</span>
+            <h2 class="section-title">Featured AI Automation Systems</h2>
           </div>
-          <span class="mono-tag" id="traceTitle">archibald://pipelines/vertexflow-router.json</span>
+          <div class="filter-chips" id="projectFilterBar" role="tablist" aria-label="Filter Automation Systems"></div>
         </div>
-        <pre class="console-body" id="traceOutput"></pre>
+
+        <div class="systems-grid" id="systemsGrid"></div>
       </div>
     </section>
 
-    <!-- Tech Stack -->
-    <section id="stack" class="section container">
-      <p class="eyebrow">// CAPABILITIES</p>
-      <h2>Core Stack</h2>
-      <div class="stack-pills">
-        <span>HTML5 &amp; Modern CSS</span>
-        <span>JavaScript (ES6+)</span>
-        <span>Next.js &amp; React</span>
-        <span>Tailwind CSS</span>
-        <span>n8n Orchestration</span>
-        <span>MCP Servers</span>
-        <span>Ollama &amp; Cloud LLMs</span>
-        <span>Vector DBs &amp; SQL</span>
-        <span>Cloudflare Pages</span>
+    <!-- INTERACTIVE AI AUTOMATION LAB -->
+    <section id="lab" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 // HANDS-ON ENGINEERING</span>
+            <h2 class="section-title">Interactive AI Automation Lab</h2>
+          </div>
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-lab-tab="inspector" role="tab" aria-selected="true">Workflow Blueprint Inspector</button>
+            <button type="button" class="tab-btn" data-lab-tab="simulator" role="tab" aria-selected="false">Live Payload & Agent Simulator</button>
+            <button type="button" class="tab-btn" data-lab-tab="roi" role="tab" aria-selected="false">Automation ROI Calculator</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: WORKFLOW BLUEPRINT INSPECTOR -->
+        <div class="lab-panel active emboss-surface level-2" id="lab-inspector">
+          <div class="blueprint-selector-bar" id="blueprintSelectorBar"></div>
+          <div class="inspector-layout">
+            <div class="inspector-nodes">
+              <div class="inspector-head">
+                <div>
+                  <span class="mono-label" id="bpCategoryLabel">MULTI-AGENT PIPELINE</span>
+                  <h3 id="bpTitle">Enterprise Lead & Compliance Triage Agent</h3>
+                </div>
+                <div class="bp-kpi-pills" id="bpKpiPills"></div>
+              </div>
+              <p class="bp-summary" id="bpSummary"></p>
+              <div class="node-pipeline" id="bpNodePipeline"></div>
+            </div>
+
+            <div class="inspector-code emboss-inset">
+              <div class="code-toolbar">
+                <span class="mono-label">WORKFLOW_SCHEMA.JSON</span>
+                <div class="code-actions">
+                  <button type="button" class="emboss-btn btn-sm" id="copyBlueprintJsonBtn">Copy JSON</button>
+                  <button type="button" class="emboss-btn btn-sm" id="downloadBlueprintJsonBtn">Download .json</button>
+                </div>
+              </div>
+              <pre class="json-viewer"><code id="bpJsonOutput"></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE PAYLOAD & AGENT SIMULATOR -->
+        <div class="lab-panel emboss-surface level-2" id="lab-simulator" hidden>
+          <div class="simulator-grid">
+            <div class="sim-controls">
+              <span class="mono-label">INCOMING WEBHOOK / PROMPT PAYLOAD</span>
+              <h3>Test Real-Time Agent Routing</h3>
+
+              <div class="preset-row">
+                <button type="button" class="chip-btn active" data-sim-preset="b2b">B2B Automation Inquiry</button>
+                <button type="button" class="chip-btn" data-sim-preset="compliance">Document & COI Audit</button>
+                <button type="button" class="chip-btn" data-sim-preset="media">Media Repurposing Trigger</button>
+              </div>
+
+              <label class="field-label" for="simPayloadInput">Payload JSON or Natural Language Input</label>
+              <textarea id="simPayloadInput" class="emboss-input mono-textarea" rows="7"></textarea>
+
+              <div class="sim-params">
+                <div>
+                  <label class="field-label" for="simModelSelect">Model Router</label>
+                  <select id="simModelSelect" class="emboss-input">
+                    <option value="claude-sonnet">Claude Sonnet (Structured Reasoning)</option>
+                    <option value="gpt-4o">GPT-4o (Multimodal Extraction)</option>
+                    <option value="hermes-local">Ollama Hermes3:8b (Zero-Cost Local)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="simRagToggle">Vector Memory (RAG)</label>
+                  <select id="simRagToggle" class="emboss-input">
+                    <option value="enabled">Enabled (Supabase pgvector)</option>
+                    <option value="disabled">Bypass (Direct Zero-Shot)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="button" class="emboss-btn btn-primary btn-lg full-width" id="runSimulationBtn">
+                ▶️ Execute Simulated Pipeline
+              </button>
+            </div>
+
+            <div class="sim-output emboss-inset">
+              <div class="code-toolbar">
+                <span class="mono-label">EXECUTION TRACE // REAL-TIME STEP LOG</span>
+                <span class="status-pill" id="simRunStatus">READY</span>
+              </div>
+              <div class="trace-list" id="simTraceList"></div>
+              <div class="sim-result-box" id="simResultBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: AUTOMATION ROI CALCULATOR -->
+        <div class="lab-panel emboss-surface level-2" id="lab-roi" hidden>
+          <div class="roi-grid">
+            <div class="roi-inputs">
+              <span class="mono-label">OPERATIONAL IMPACT MODELER</span>
+              <h3>Calculate Workflow Automation ROI</h3>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="roiTasksSlider">Monthly Repetitive Tasks / Leads</label>
+                  <strong id="roiTasksVal">1,200</strong>
+                </div>
+                <input type="range" id="roiTasksSlider" min="100" max="10000" step="100" value="1200" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="roiMinutesSlider">Manual Minutes per Task</label>
+                  <strong id="roiMinutesVal">14 mins</strong>
+                </div>
+                <input type="range" id="roiMinutesSlider" min="2" max="60" step="1" value="14" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="roiRateSlider">Team Hourly Cost ($ USD)</label>
+                  <strong id="roiRateVal">$45 / hr</strong>
+                </div>
+                <input type="range" id="roiRateSlider" min="15" max="200" step="5" value="45" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="roiAutoPctSlider">Automation Coverage Target</label>
+                  <strong id="roiAutoPctVal">85%</strong>
+                </div>
+                <input type="range" id="roiAutoPctSlider" min="40" max="98" step="2" value="85" />
+              </div>
+            </div>
+
+            <div class="roi-results">
+              <div class="roi-card emboss-surface level-1">
+                <span class="mono-label">HOURS RECLAIMED / MONTH</span>
+                <div class="roi-big-num" id="roiHoursOut">238 hrs</div>
+                <p>Equivalent to <span id="roiFteOut">1.49</span> full-time operators freed for high-leverage work.</p>
+              </div>
+              <div class="roi-card emboss-surface level-1">
+                <span class="mono-label">ESTIMATED MONTHLY SAVINGS</span>
+                <div class="roi-big-num accent-text" id="roiSavingsOut">$10,710</div>
+                <p>Projected annual operational savings of <strong id="roiAnnualOut">$128,520</strong> after API compute.</p>
+              </div>
+              <div class="roi-card emboss-surface level-1">
+                <span class="mono-label">RECOMMENDED ARCHITECTURE</span>
+                <p id="roiArchRecommendation">n8n Cloud Webhook Trigger + Structured LLM Router + Supabase pgvector Audit Log</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section container">
-      <div class="cta-panel glass-card">
-        <div>
-          <p class="eyebrow">// INITIATE COLLABORATION</p>
-          <h2>Need custom AI workflows or a sharp web presence?</h2>
-          <p class="muted">Let’s turn repetitive manual processes into reliable, measurable systems.</p>
+    <!-- RICH MEDIA GALLERY (PHOTOS, VIDEOS & DEMOS) -->
+    <section id="media" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 // VISUAL SHOWCASE & DEMOS</span>
+            <h2 class="section-title">Photos, Video Walkthroughs & Architecture Diagrams</h2>
+          </div>
+          <div class="filter-chips" id="mediaFilterBar"></div>
         </div>
-        <a href="mailto:hello@archibaldzvault.com" class="btn-primary">Get in Touch</a>
+
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS, TOOLKIT & OUTCOMES -->
+    <section id="stack" class="section-block">
+      <div class="container stack-outcomes-grid">
+        <div class="emboss-surface level-2 stack-panel">
+          <span class="section-kicker">04 // TECHNICAL ARSENAL</span>
+          <h2 class="section-title">AI & Automation Stack</h2>
+          <div class="skills-bars" id="skillsBars"></div>
+        </div>
+
+        <div class="emboss-surface level-2 outcomes-panel">
+          <span class="section-kicker">05 // VERIFIED OUTCOMES</span>
+          <h2 class="section-title">Client & Engineering Highlights</h2>
+          <div class="testimonials-list" id="testimonialsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SOCIAL MEDIA & INTERACTIVE CONTACT / WEBHOOK BUILDER -->
+    <section id="connect" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">06 // OMNICHANNEL PRESENCE</span>
+            <h2 class="section-title">Social Platforms & Direct Automation Inquiry</h2>
+          </div>
+        </div>
+
+        <div class="connect-grid">
+          <!-- ALL SOCIAL MEDIA HUB -->
+          <div class="emboss-surface level-2 social-hub-card">
+            <div class="social-hub-head">
+              <h3>Connect Across Every Platform</h3>
+              <p>Follow live builds, workflow breakdowns, video walkthroughs, or message directly.</p>
+            </div>
+            <div class="social-grid" id="allSocialGrid"></div>
+          </div>
+
+          <!-- INTERACTIVE INQUIRY / WEBHOOK PAYLOAD DISPATCHER -->
+          <div class="emboss-surface level-2 contact-card">
+            <span class="mono-label">DIRECT INTAKE // STRUCTURED PAYLOAD</span>
+            <h3>Initiate an AI Automation Consultation</h3>
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <div>
+                  <label class="field-label" for="cName">Your Name</label>
+                  <input type="text" id="cName" class="emboss-input" placeholder="e.g. Jordan Vance" required />
+                </div>
+                <div>
+                  <label class="field-label" for="cEmail">Work Email</label>
+                  <input type="email" id="cEmail" class="emboss-input" placeholder="jordan@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label class="field-label" for="cScope">Primary Automation Focus</label>
+                  <select id="cScope" class="emboss-input">
+                    <option value="n8n-orchestration">End-to-End n8n Workflow Orchestration</option>
+                    <option value="mcp-server">Custom MCP Server & Tool Integration</option>
+                    <option value="rag-agents">RAG Knowledge Base & Autonomous Agents</option>
+                    <option value="content-pipeline">Automated Media & Content Pipeline</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="cTimeline">Target Timeline</label>
+                  <select id="cTimeline" class="emboss-input">
+                    <option value="immediate">Immediate (Within 2 Weeks)</option>
+                    <option value="this-month">This Month</option>
+                    <option value="q1-roadmap">Next Quarter Roadmap</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="cMessage">Bottleneck or Workflow Specification</label>
+                <textarea id="cMessage" class="emboss-input" rows="4" placeholder="Describe the manual workflow, tools, or AI agent system you want engineered..." required></textarea>
+              </div>
+
+              <div class="contact-actions">
+                <button type="submit" class="emboss-btn btn-primary btn-lg">Generate Inquiry & Send Email</button>
+                <button type="button" class="emboss-btn btn-secondary" id="copyInquiryJsonBtn">Copy Webhook JSON</button>
+              </div>
+              <p class="form-feedback" id="contactFeedback" role="status"></p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <p>© <span id="year"></span> Archibald.ai — Built for speed, clarity, and automation.</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Archibald Calaway Ezeomah</strong> — AI Automation Engineer
+        <span class="footer-sep">•</span>
+        <span data-edit="footerDomain">archibaldzvault.com</span>
+      </div>
+      <div class="footer-right">
+        <span>Built with tactile embossed UI & live state persistence</span>
+      </div>
+    </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- THEME & COLOR CUSTOMIZER DRAWER -->
+  <aside class="drawer" id="themeDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer="themeDrawer"></div>
+    <div class="drawer-panel emboss-surface level-3">
+      <div class="drawer-head">
+        <div>
+          <span class="mono-label">HIGH-DEFINITION DESIGN ENGINE</span>
+          <h3>Theme, Color & Emboss Studio</h3>
+        </div>
+        <button type="button" class="emboss-btn btn-sm" data-close-drawer="themeDrawer">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="control-block">
+          <label class="field-label">1. Curated Color Palettes</label>
+          <div class="palette-grid" id="paletteGrid">
+            <button type="button" class="palette-card active" data-palette="teal-ice">
+              <span class="swatches"><i style="background:#0B4F53"></i><i style="background:#0600AB"></i><i style="background:#F0F4F8"></i></span>
+              <strong>Teal & Ice Emboss</strong>
+              <small>Default • Deep Space-Teal & Cobalt</small>
+            </button>
+            <button type="button" class="palette-card" data-palette="warm-terracotta">
+              <span class="swatches"><i style="background:#D95D43"></i><i style="background:#141413"></i><i style="background:#F7F4EE"></i></span>
+              <strong>Editorial Terracotta</strong>
+              <small>Warm Ivory & Coral Contrast</small>
+            </button>
+            <button type="button" class="palette-card" data-palette="studio-amber">
+              <span class="swatches"><i style="background:#F4B400"></i><i style="background:#111111"></i><i style="background:#FAF9F6"></i></span>
+              <strong>Studio Amber & Ink</strong>
+              <small>Gallery Off-White & Golden Yellow</small>
+            </button>
+            <button type="button" class="palette-card" data-palette="emerald-slate">
+              <span class="swatches"><i style="background:#0E7C5B"></i><i style="background:#0F172A"></i><i style="background:#F6F8F7"></i></span>
+              <strong>Emerald & Slate</strong>
+              <small>Crisp Mint-White & Forest Green</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label class="field-label">2. Custom Accent & Surface Color Overrides</label>
+          <div class="color-pickers-row">
+            <label class="picker-pill">
+              <span>Primary Accent</span>
+              <input type="color" id="customPrimaryColor" value="#0B4F53" />
+            </label>
+            <label class="picker-pill">
+              <span>Secondary Highlight</span>
+              <input type="color" id="customSecondaryColor" value="#0600AB" />
+            </label>
+            <label class="picker-pill">
+              <span>Canvas Surface</span>
+              <input type="color" id="customBgColor" value="#F0F4F8" />
+            </label>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="slider-header">
+            <label class="field-label" for="embossDepthSlider">3. Emboss & Shadow Relief Depth</label>
+            <strong id="embossDepthVal">100%</strong>
+          </div>
+          <input type="range" id="embossDepthSlider" min="30" max="160" step="10" value="100" />
+        </div>
+
+        <div class="control-block">
+          <div class="slider-header">
+            <label class="field-label" for="radiusScaleSlider">4. Card & Button Corner Radius</label>
+            <strong id="radiusScaleVal">18px</strong>
+          </div>
+          <input type="range" id="radiusScaleSlider" min="4" max="32" step="2" value="18" />
+        </div>
+
+        <div class="control-block">
+          <label class="field-label">5. Typography Style</label>
+          <div class="segmented-row">
+            <button type="button" class="seg-btn active" data-type-style="editorial">Editorial Geometric</button>
+            <button type="button" class="seg-btn" data-type-style="technical">Technical Mono-Hybrid</button>
+          </div>
+        </div>
+
+        <button type="button" class="emboss-btn btn-secondary full-width" id="resetThemeBtn">Restore Default Teal & Ice Theme</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- UNIVERSAL MODAL (MEDIA LIGHTBOX, SEARCH & ITEM EDITOR) -->
+  <div class="modal" id="universalModal" aria-hidden="true">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-dialog emboss-surface level-3" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button type="button" class="emboss-btn btn-sm" id="closeModalBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
