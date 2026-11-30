@@ -1,7 +1,6 @@
-
-  "$schema": "./node_modules/wrangler/config-schema.json",
+{
   "name": "archibaldz-portfolio",
-  "compatibility_date": "2026-11-30",
+  "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./futuristic-site",
     "html_handling": "auto-trailing-slash",
